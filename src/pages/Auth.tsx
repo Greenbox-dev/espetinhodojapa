@@ -58,36 +58,33 @@ export default function Auth() {
   };
 
   return (
-    <main className="min-h-screen gradient-hero flex items-center justify-center p-4">
+    <main className="min-h-screen bg-background flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-md">
-        <div className="mb-8 text-center text-primary-foreground">
-          <span className="mx-auto w-20 h-20 rounded-3xl bg-primary-foreground/10 border border-primary-foreground/20 grid place-items-center rotate-3 shadow-elevated"><Flame className="w-11 h-11" /></span>
-          <h1 className="font-display text-5xl font-black mt-5 tracking-tight">Espetinho do Japa</h1>
-          <p className="text-sm uppercase tracking-[0.25em] opacity-75 mt-2">Na brasa, do seu jeito</p>
+        <div className="mb-6 text-foreground">
+          <span className="w-10 h-10 rounded-md bg-secondary text-primary grid place-items-center"><Flame size={20} strokeWidth={1.5} aria-hidden="true" /></span>
+          <h1 className="font-display text-4xl font-semibold mt-3">Espetinho do Japa</h1>
+          <p className="text-sm opacity-75 mt-2">Pedidos para retirada</p>
         </div>
 
-        <div className="bg-card rounded-3xl p-6 shadow-elevated">
+        <div className="bg-card border rounded-xl p-5 sm:p-6">
           <div className="flex gap-2 mb-6 p-1 bg-muted rounded-xl">
-            <button onClick={() => setMode("login")} className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition ${mode === "login" ? "bg-card text-foreground shadow-soft" : "text-muted-foreground"}`}>Entrar</button>
-            <button onClick={() => setMode("signup")} className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition ${mode === "signup" ? "bg-card text-foreground shadow-soft" : "text-muted-foreground"}`}>Criar conta</button>
+            <button onClick={() => setMode("login")} className={`flex-1 py-2.5 rounded-lg text-sm font-semibold border border-transparent transition-colors ${mode === "login" ? "bg-card border-border text-primary" : "text-muted-foreground"}`}>Entrar</button>
+            <button onClick={() => setMode("signup")} className={`flex-1 py-2.5 rounded-lg text-sm font-semibold border border-transparent transition-colors ${mode === "signup" ? "bg-card border-border text-primary" : "text-muted-foreground"}`}>Criar conta</button>
           </div>
 
           <form onSubmit={handleAuth} className="space-y-4">
             {mode === "signup" && (
-              <>
-                <div><Label htmlFor="name">Seu nome</Label><Input id="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Como podemos te chamar?" required /></div>
-
-              </>
+              <div><Label htmlFor="name">Seu nome</Label><Input id="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Como podemos te chamar?" required /></div>
             )}
             <div><Label htmlFor="email">E-mail</Label><Input id="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="voce@email.com" /></div>
             <div><Label htmlFor="password">Senha</Label><Input id="password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Mínimo de 6 caracteres" /></div>
-            <Button type="submit" className="w-full h-12 text-base font-bold" disabled={loading}>{loading ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar minha conta"}</Button>
+            <Button type="submit" className="w-full h-12 text-base font-semibold" disabled={loading}>{loading ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar minha conta"}</Button>
           </form>
 
-          <div className="relative my-5"><div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div><div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">ou</span></div></div>
+          <div className="relative my-5"><div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div><div className="relative flex justify-center text-xs"><span className="bg-card px-2 text-muted-foreground">ou</span></div></div>
           <Button type="button" variant="outline" className="w-full h-12" onClick={handleGoogle}>Continuar com Google</Button>
         </div>
-        <p className="text-center text-xs text-primary-foreground/70 mt-6">© 2026 Espetinho do Japa · v3.17.2</p>
+        <p className="text-center text-xs text-muted-foreground mt-6">© 2026 Espetinho do Japa · v3.17.2</p>
       </div>
     </main>
   );

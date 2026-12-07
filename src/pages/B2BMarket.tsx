@@ -88,7 +88,7 @@ export default function B2BMarket() {
       {loading ? (
         <p className="text-center text-muted-foreground py-10">{t.common.loading}</p>
       ) : filtered.length === 0 ? (
-        <Card className="p-8 text-center text-muted-foreground border-0 shadow-soft">{t.b2b.empty}</Card>
+        <Card className="p-8 text-center text-muted-foreground border-0">{t.b2b.empty}</Card>
       ) : (
         <div className="space-y-3">
           {filtered.map((p) => {
@@ -97,7 +97,7 @@ export default function B2BMarket() {
             const inCart = cartItems[p.id]?.qty ?? 0;
             const canAdd = inCart + min <= p.stock;
             return (
-              <Card key={p.id} className="p-4 border-0 shadow-soft flex items-center gap-3">
+              <Card key={p.id} className="p-4 border-0 flex items-center gap-3">
                 {p.image_url ? (
                   <img src={p.image_url} alt={p.name} className="w-16 h-16 rounded-md object-cover" />
                 ) : (
@@ -105,21 +105,21 @@ export default function B2BMarket() {
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-sm truncate">{p.name}</h3>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary shrink-0">
+                    <h3 className="font-semibold text-sm truncate">{p.name}</h3>
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary shrink-0">
                       {t.b2b.wholesale}
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
                     {farms[p.producer_id] ?? t.marketplace.producer}
                   </p>
-                  <p className="text-sm font-extrabold text-primary mt-1">
+                  <p className="text-sm font-semibold text-primary mt-1">
                     {t.common.currency} {wp.toFixed(2)} / {p.unit}{" "}
-                    <span className="text-[11px] font-medium text-muted-foreground line-through">
+                    <span className="text-xs font-medium text-muted-foreground line-through">
                       {t.common.currency} {Number(p.price).toFixed(2)}
                     </span>
                   </p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {t.b2b.minQty}: {min} {p.unit} · {t.marketplace.stock}: {p.stock}
                     {inCart > 0 && ` · ${t.marketplace.inCart}: ${inCart}`}
                   </p>

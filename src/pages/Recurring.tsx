@@ -126,8 +126,8 @@ export default function Recurring() {
     <AppLayout title={t.b2b.recurringTitle}>
       <p className="text-xs text-muted-foreground mb-3">{t.b2b.recurringDesc}</p>
 
-      <Card className="p-5 border-0 shadow-soft space-y-3 mb-4">
-        <h3 className="font-bold text-sm">{t.b2b.newList}</h3>
+      <Card className="p-5 border-0 space-y-3 mb-4">
+        <h3 className="font-semibold text-sm">{t.b2b.newList}</h3>
         <div>
           <Label className="text-xs">{t.b2b.listName}</Label>
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t.b2b.listNamePh} />
@@ -149,13 +149,13 @@ export default function Recurring() {
       {loading ? (
         <p className="text-center text-muted-foreground py-6">{t.common.loading}</p>
       ) : lists.length === 0 ? (
-        <Card className="p-8 text-center text-muted-foreground border-0 shadow-soft">{t.b2b.noLists}</Card>
+        <Card className="p-8 text-center text-muted-foreground border-0">{t.b2b.noLists}</Card>
       ) : (
         <div className="space-y-3">
           {lists.map((l) => (
-            <Card key={l.id} className="p-4 border-0 shadow-soft flex items-center gap-3">
+            <Card key={l.id} className="p-4 border-0 flex items-center gap-3">
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-sm truncate">{l.name}</p>
+                <p className="font-semibold text-sm truncate">{l.name}</p>
                 <p className="text-xs text-muted-foreground capitalize">
                   {l.frequency} · {l.items.length} {t.b2b.items}
                 </p>

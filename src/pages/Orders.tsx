@@ -76,17 +76,17 @@ export default function Orders() {
   return (
     <AppLayout title={isOwner ? "Fila de pedidos" : "Meus pedidos"}>
       <div className="mb-5 flex items-end justify-between gap-3">
-        <div><h1 className="text-3xl font-black">{isOwner ? "Fila da barraquinha" : "Meus pedidos"}</h1><p className="text-sm text-muted-foreground mt-1">{isOwner ? "Do primeiro ao último, sem perder a ordem." : "Acompanhe cada etapa até a retirada."}</p></div>
+        <div><h1 className="text-3xl font-semibold">{isOwner ? "Fila da barraquinha" : "Meus pedidos"}</h1><p className="text-sm text-muted-foreground mt-1">{isOwner ? "Pedidos em ordem de chegada" : "Acompanhe o preparo até a retirada"}</p></div>
         {isOwner && waiting.length > 0 && <Badge className="bg-primary text-primary-foreground shrink-0">{waiting.length} na fila</Badge>}
       </div>
 
       <div className="grid grid-cols-2 gap-2 p-1 bg-muted rounded-xl mb-4">
-        <button onClick={() => setView("ativa")} className={`py-2.5 rounded-lg text-sm font-semibold ${view === "ativa" ? "bg-card shadow-soft" : "text-muted-foreground"}`}>{isOwner ? "Fila atual" : "Em andamento"} ({active.length})</button>
-        <button onClick={() => setView("historico")} className={`py-2.5 rounded-lg text-sm font-semibold ${view === "historico" ? "bg-card shadow-soft" : "text-muted-foreground"}`}>Concluídos ({history.length})</button>
+        <button onClick={() => setView("ativa")} className={`py-2.5 rounded-lg text-sm font-semibold ${view === "ativa" ? "bg-card" : "text-muted-foreground"}`}>{isOwner ? "Fila atual" : "Em andamento"} ({active.length})</button>
+        <button onClick={() => setView("historico")} className={`py-2.5 rounded-lg text-sm font-semibold ${view === "historico" ? "bg-card" : "text-muted-foreground"}`}>Concluídos ({history.length})</button>
       </div>
 
       {loading ? <p className="text-center text-muted-foreground py-16">Carregando pedidos...</p> : shown.length === 0 ? (
-        <Card className="p-8 text-center border-0 shadow-soft"><ClipboardList className="w-10 h-10 mx-auto text-muted-foreground mb-3" /><h2 className="text-xl font-bold">{view === "ativa" ? "Nenhum pedido por aqui" : "Nenhum pedido concluído"}</h2><p className="text-sm text-muted-foreground mt-2">{isOwner ? "Os próximos pedidos aparecerão nesta fila." : "Quando você fizer um pedido, ele aparecerá aqui."}</p>{!isOwner && view === "ativa" && <Link to="/marketplace"><Button className="mt-5">Fazer um pedido</Button></Link>}</Card>
+        <Card className="p-8 text-center border-0"><ClipboardList className="w-10 h-10 mx-auto text-muted-foreground mb-3" /><h2 className="text-xl font-semibold">{view === "ativa" ? "Nenhum pedido por aqui" : "Nenhum pedido concluído"}</h2><p className="text-sm text-muted-foreground mt-2">{isOwner ? "Os próximos pedidos aparecerão nesta fila." : "Quando você fizer um pedido, ele aparecerá aqui."}</p>{!isOwner && view === "ativa" && <Link to="/marketplace"><Button className="mt-5">Fazer um pedido</Button></Link>}</Card>
       ) : (
         <div className="space-y-4">
           {shown.map((order) => {
@@ -94,22 +94,22 @@ export default function Orders() {
             const StatusIcon = QUEUE_STAGE_ICONS[stage];
             const position = isOwner ? waiting.findIndex((item) => item.id === order.id) + 1 : positions[order.id];
             return (
-              <Card key={order.id} className="p-4 border-0 shadow-soft">
+              <Card key={order.id} className="p-4 border-0">
                 <div className="flex justify-between items-start gap-3">
-                  <div><p className="text-xs uppercase tracking-wider text-muted-foreground">Pedido</p><h2 className="font-display text-3xl font-black">#{String(order.order_number ?? order.id.slice(0, 4)).padStart(3, "0")}</h2></div>
+                  <div><p className="text-xs text-muted-foreground">Pedido</p><h2 className="order-number text-2xl font-semibold">#{String(order.order_number ?? order.id.slice(0, 4)).padStart(3, "0")}</h2></div>
                   <Badge variant="outline" className={STAGE_STYLES[stage]}><StatusIcon className="w-3.5 h-3.5 mr-1" />{QUEUE_STAGE_LABELS[stage]}</Badge>
                 </div>
 
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-muted-foreground"><span className="flex items-center gap-1"><Clock3 className="w-3.5 h-3.5" />{new Date(order.created_at).toLocaleString("pt-BR", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}</span>{stage === "na_fila" && position > 0 && <span className="flex items-center gap-1 font-bold text-primary"><ListOrdered className="w-3.5 h-3.5" />{position}º na fila</span>}</div>
-                {isOwner && <p className="font-bold text-sm mt-3 flex items-center gap-2"><ChefHat className="w-4 h-4 text-primary" />{order.customer_name || "Cliente"}</p>}
+                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-muted-foreground"><span className="flex items-center gap-1"><Clock3 className="w-3.5 h-3.5" />{new Date(order.created_at).toLocaleString("pt-BR", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}</span>{stage === "na_fila" && position > 0 && <span className="flex items-center gap-1 font-semibold text-primary"><ListOrdered className="w-3.5 h-3.5" />{position}º na fila</span>}</div>
+                {isOwner && <p className="font-semibold text-sm mt-3 flex items-center gap-2"><ChefHat className="w-4 h-4 text-primary" />{order.customer_name || "Cliente"}</p>}
 
-                <div className="mt-3 rounded-2xl bg-secondary/65 p-3 space-y-2">
+                <div className="mt-3 rounded-xl bg-secondary/65 p-3 space-y-2">
                   {(order.items as any[]).map((item, index) => <div key={`${item.id}-${index}`} className="flex justify-between gap-3 text-sm"><span><strong>{item.qty}×</strong> {item.name}</span><span>R$ {(item.qty * item.price).toFixed(2).replace(".", ",")}</span></div>)}
                 </div>
                 {order.customer_note && <div className="mt-3 p-3 rounded-xl border border-accent/40 bg-accent/10 text-sm flex gap-2"><MessageSquareText className="w-4 h-4 shrink-0 mt-0.5 text-primary" /><span><strong>Observação:</strong> {order.customer_note}</span></div>}
-                <div className="flex justify-between items-end mt-4"><div><p className="text-xs text-muted-foreground">Pagamento na retirada</p><p className="text-sm font-semibold">{order.method}</p></div><p className="text-xl font-black">R$ {Number(order.total).toFixed(2).replace(".", ",")}</p></div>
+                <div className="flex justify-between items-end mt-4"><div><p className="text-xs text-muted-foreground">Pagamento na retirada</p><p className="text-sm font-semibold">{order.method}</p></div><p className="text-xl font-semibold">R$ {Number(order.total).toFixed(2).replace(".", ",")}</p></div>
 
-                {isOwner && view === "ativa" && <Button className="w-full mt-4 h-11 font-bold" disabled={updating === order.id} onClick={() => void updateOrder(order)}>{stage === "na_fila" ? <><Flame /> Iniciar preparo</> : stage === "em_preparo" ? <><PackageCheck /> Marcar como pronto</> : stage === "pronto" ? <><CheckCircle2 /> Concluir retirada</> : null}</Button>}
+                {isOwner && view === "ativa" && <Button className="w-full mt-4 h-11 font-semibold" disabled={updating === order.id} onClick={() => void updateOrder(order)}>{stage === "na_fila" ? <><Flame /> Iniciar preparo</> : stage === "em_preparo" ? <><PackageCheck /> Marcar como pronto</> : stage === "pronto" ? <><CheckCircle2 /> Concluir retirada</> : null}</Button>}
                 {!isOwner && view === "ativa" && <OrderTimeline order={order} />}
               </Card>
             );

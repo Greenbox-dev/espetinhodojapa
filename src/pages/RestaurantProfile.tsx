@@ -62,7 +62,7 @@ export default function RestaurantProfile() {
       {loading ? (
         <p className="text-center text-muted-foreground py-10">{t.common.loading}</p>
       ) : (
-        <Card className="p-5 border-0 shadow-soft space-y-3">
+        <Card className="p-5 border-0 space-y-3">
           <p className="text-xs text-muted-foreground">{t.b2b.profileDesc}</p>
           <div>
             <Label className="text-xs">{t.b2b.tradeName}</Label>

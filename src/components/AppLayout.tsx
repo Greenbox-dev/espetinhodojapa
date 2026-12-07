@@ -43,26 +43,26 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-md mx-auto px-4 h-20 flex items-center justify-between">
+      <header className="sticky top-0 z-30 bg-card border-b border-border">
+        <div className="app-container h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 min-w-0">
-            <span className="w-11 h-11 rounded-2xl gradient-hero text-primary-foreground grid place-items-center shadow-soft shrink-0"><Flame className="w-6 h-6" /></span>
-            <span className="min-w-0"><strong className="block font-display text-lg leading-none truncate">{title ?? "Espetinho do Japa"}</strong>{!title && <span className="block text-[10px] uppercase tracking-[0.2em] text-muted-foreground mt-1.5">Na brasa, do seu jeito</span>}</span>
+            <span className="w-9 h-9 rounded-md bg-secondary text-primary grid place-items-center shrink-0"><Flame size={18} strokeWidth={1.5} aria-hidden="true" /></span>
+            <span className="min-w-0"><strong className="block font-display text-lg leading-none truncate">{title ?? "Espetinho do Japa"}</strong></span>
           </Link>
           <Popover open={open} onOpenChange={(value) => { setOpen(value); if (value) void markAllRead(); }}>
             <PopoverTrigger asChild>
               <button aria-label="Notificações" className="relative w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground">
                 <Bell className="w-4 h-4" />
-                {unread > 0 && <span className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground text-[10px] font-bold rounded-full min-w-[18px] h-[18px] grid place-items-center px-1">{unread}</span>}
+                {unread > 0 && <span className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground text-xs font-semibold rounded-full min-w-[18px] h-[18px] grid place-items-center px-1">{unread}</span>}
               </button>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-80 p-0">
-              <div className="p-3 border-b font-bold text-sm">{t.notifs.title}</div>
+              <div className="p-3 border-b font-semibold text-sm">{t.notifs.title}</div>
               <div className="max-h-96 overflow-y-auto">
                 {notifs.length === 0 ? <p className="p-6 text-center text-sm text-muted-foreground">{t.notifs.empty}</p> : notifs.map((notification) => (
                   <div key={notification.id} className="flex gap-3 p-3 border-b last:border-0">
                     <Bell className="w-5 h-5 shrink-0 text-primary mt-0.5" />
-                    <div><p className="font-semibold text-sm">{notification.title}</p><p className="text-xs text-muted-foreground">{notification.msg}</p><p className="text-[10px] text-muted-foreground mt-1">{new Date(notification.created_at).toLocaleString("pt-BR")}</p></div>
+                    <div><p className="font-semibold text-sm">{notification.title}</p><p className="text-xs text-muted-foreground">{notification.msg}</p><p className="text-xs text-muted-foreground mt-1">{new Date(notification.created_at).toLocaleString("pt-BR")}</p></div>
                   </div>
                 ))}
               </div>
@@ -70,8 +70,8 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
           </Popover>
         </div>
       </header>
-      <main className="max-w-md mx-auto px-4 py-5">{children}</main>
-      <footer className="max-w-md mx-auto px-4 py-6 text-center text-xs text-muted-foreground">© 2026 Espetinho do Japa · v3.17.2</footer>
+      <main className="app-container py-6 md:py-8">{children}</main>
+      <footer className="app-container py-6 text-center text-xs text-muted-foreground">© 2026 Espetinho do Japa · v3.17.2</footer>
     </div>
   );
 }

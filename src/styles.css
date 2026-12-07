@@ -39,8 +39,8 @@
   --color-ring: hsl(var(--ring));
   --color-ring-offset-background: hsl(var(--background));
   --color-chart-1: hsl(var(--primary));
-  --color-chart-2: hsl(var(--primary-glow));
-  --color-chart-3: hsl(var(--accent));
+  --color-chart-2: hsl(var(--muted-foreground));
+  --color-chart-3: hsl(var(--primary) / 0.45);
   --color-chart-4: hsl(var(--success));
   --color-chart-5: hsl(var(--warning));
   --color-sidebar: hsl(var(--card));
@@ -54,59 +54,52 @@
 }
 
 :root {
-  --background: 35 38% 95%;
-  --foreground: 18 28% 13%;
-  --card: 40 45% 99%;
-  --card-foreground: 18 28% 13%;
-  --popover: 40 45% 99%;
-  --popover-foreground: 18 28% 13%;
-  --primary: 8 79% 45%;
-  --primary-foreground: 40 45% 98%;
-  --primary-glow: 20 91% 55%;
-  --secondary: 30 67% 90%;
-  --secondary-foreground: 12 70% 32%;
-  --muted: 30 23% 90%;
-  --muted-foreground: 20 10% 42%;
-  --accent: 39 94% 57%;
-  --accent-foreground: 18 35% 16%;
+  --background: 38 20% 96%;
+  --foreground: 28 15% 13%;
+  --card: 40 30% 99%;
+  --card-foreground: 28 15% 13%;
+  --popover: 40 30% 99%;
+  --popover-foreground: 28 15% 13%;
+  --primary: 13 66% 34%;
+  --primary-foreground: 40 30% 99%;
+  --secondary: 36 17% 91%;
+  --secondary-foreground: 28 15% 13%;
+  --muted: 36 17% 91%;
+  --muted-foreground: 27 9% 38%;
+  --accent: 36 17% 91%;
+  --accent-foreground: 28 15% 13%;
   --destructive: 0 72% 48%;
   --destructive-foreground: 40 45% 98%;
-  --success: 145 48% 32%;
-  --warning: 35 94% 46%;
-  --border: 27 28% 84%;
-  --input: 27 28% 84%;
-  --ring: 8 79% 45%;
-  --radius: 1rem;
-  --gradient-hero: linear-gradient(135deg, hsl(8 79% 40%) 0%, hsl(18 87% 50%) 100%);
-  --gradient-card: linear-gradient(135deg, hsl(18 30% 16%) 0%, hsl(8 60% 25%) 100%);
-  --shadow-soft: 0 6px 18px hsl(18 28% 13% / 0.07);
-  --shadow-elevated: 0 20px 40px hsl(18 28% 13% / 0.16);
-  --shadow-glow: 0 0 40px hsl(20 91% 55% / 0.25);
+  --success: 148 34% 30%;
+  --warning: 36 81% 30%;
+  --border: 33 13% 86%;
+  --input: 33 13% 79%;
+  --ring: 13 66% 34%;
+  --radius: 0.625rem;
 }
 
 .dark {
-  --background: 18 24% 9%;
-  --foreground: 35 38% 94%;
-  --card: 18 20% 13%;
-  --card-foreground: 35 38% 94%;
-  --popover: 18 20% 13%;
-  --popover-foreground: 35 38% 94%;
-  --primary: 16 85% 58%;
-  --primary-foreground: 18 28% 10%;
-  --primary-glow: 25 92% 64%;
-  --secondary: 17 22% 20%;
-  --secondary-foreground: 35 55% 88%;
-  --muted: 18 15% 18%;
-  --muted-foreground: 25 12% 65%;
-  --accent: 39 90% 55%;
-  --accent-foreground: 18 28% 10%;
+  --background: 30 8% 10%;
+  --foreground: 34 16% 91%;
+  --card: 30 7% 14%;
+  --card-foreground: 34 16% 91%;
+  --popover: 30 7% 14%;
+  --popover-foreground: 34 16% 91%;
+  --primary: 17 75% 66%;
+  --primary-foreground: 26 18% 12%;
+  --secondary: 30 8% 20%;
+  --secondary-foreground: 34 16% 91%;
+  --muted: 30 8% 20%;
+  --muted-foreground: 33 9% 67%;
+  --accent: 30 8% 20%;
+  --accent-foreground: 34 16% 91%;
   --destructive: 0 68% 52%;
   --destructive-foreground: 40 45% 98%;
-  --success: 145 45% 45%;
-  --warning: 35 90% 55%;
-  --border: 20 16% 23%;
-  --input: 20 16% 23%;
-  --ring: 16 85% 58%;
+  --success: 147 40% 63%;
+  --warning: 37 65% 65%;
+  --border: 31 8% 25%;
+  --input: 31 8% 34%;
+  --ring: 17 75% 66%;
 }
 
 .gb-location-map { z-index: 0; }
@@ -120,21 +113,39 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
   }
   h1, h2, h3, h4, h5, .font-display {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.01em;
   }
 }
 
 @layer utilities {
-  .gradient-hero { background: var(--gradient-hero); }
-  .gradient-card-eco { background: var(--gradient-card); }
-  .shadow-soft { box-shadow: var(--shadow-soft); }
-  .shadow-elevated { box-shadow: var(--shadow-elevated); }
-  .shadow-glow { box-shadow: var(--shadow-glow); }
   .scrollbar-none::-webkit-scrollbar { display: none; }
   .scrollbar-none { scrollbar-width: none; }
-  .h-18 { height: 4.5rem; }
+}
+
+@layer components {
+  .app-container {
+    width: min(100%, 68rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .order-number {
+    font-family: ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

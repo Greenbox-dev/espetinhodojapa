@@ -300,7 +300,7 @@ export default function Finance() {
         </button>
 
         {/* Filtros de período */}
-        <Card className="p-3 border-0 shadow-soft">
+        <Card className="p-3 border-0">
           <div className="flex flex-wrap gap-1">
             {(["day", "week", "month", "year", "custom"] as Period[]).map((p) => (
               <Button
@@ -333,17 +333,17 @@ export default function Finance() {
             { label: "Mês", value: monthProfit },
             { label: "Ano", value: yearProfit },
           ].map((c) => (
-            <Card key={c.label} className="p-3 border-0 shadow-soft">
-              <p className="text-[11px] text-muted-foreground">Lucro • {c.label}</p>
-              <p className="text-lg font-extrabold text-primary">{BRL(c.value)}</p>
+            <Card key={c.label} className="p-3 border-0">
+              <p className="text-xs text-muted-foreground">Lucro • {c.label}</p>
+              <p className="text-lg font-semibold text-primary">{BRL(c.value)}</p>
             </Card>
           ))}
         </div>
 
         {/* Cards principais */}
-        <Card className="gradient-card-eco border-0 p-5 text-primary-foreground">
+        <Card className="bg-card border p-5 text-foreground">
           <div className="flex items-center gap-2 text-sm opacity-90"><DollarSign className="w-4 h-4" /> Faturamento bruto</div>
-          <p className="text-3xl font-extrabold mt-1">{BRL(totals.revenue)}</p>
+          <p className="text-3xl font-semibold mt-1">{BRL(totals.revenue)}</p>
           <div className="flex items-center gap-2 mt-2 text-xs">
             {growth >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
             <span>{PCT(growth)} vs período anterior ({BRL(prevRevenue)})</span>
@@ -352,35 +352,35 @@ export default function Finance() {
         </Card>
 
         <div className="grid grid-cols-3 gap-2">
-          <Card className="p-3 border-0 shadow-soft">
+          <Card className="p-3 border-0">
             <ShoppingBag className="w-4 h-4 text-primary mb-1" />
-            <p className="text-[11px] text-muted-foreground">Pedidos</p>
-            <p className="text-lg font-extrabold">{totals.orderCount}</p>
+            <p className="text-xs text-muted-foreground">Pedidos</p>
+            <p className="text-lg font-semibold">{totals.orderCount}</p>
           </Card>
-          <Card className="p-3 border-0 shadow-soft">
+          <Card className="p-3 border-0">
             <Package className="w-4 h-4 text-primary mb-1" />
-            <p className="text-[11px] text-muted-foreground">Itens</p>
-            <p className="text-lg font-extrabold">{totals.units}</p>
+            <p className="text-xs text-muted-foreground">Itens</p>
+            <p className="text-lg font-semibold">{totals.units}</p>
           </Card>
-          <Card className="p-3 border-0 shadow-soft">
+          <Card className="p-3 border-0">
             <DollarSign className="w-4 h-4 text-primary mb-1" />
-            <p className="text-[11px] text-muted-foreground">Ticket</p>
-            <p className="text-lg font-extrabold">{BRL(ticket)}</p>
+            <p className="text-xs text-muted-foreground">Ticket</p>
+            <p className="text-lg font-semibold">{BRL(ticket)}</p>
           </Card>
-          <Card className="p-3 border-0 shadow-soft">
+          <Card className="p-3 border-0">
             <Users className="w-4 h-4 text-primary mb-1" />
-            <p className="text-[11px] text-muted-foreground">Clientes ativos</p>
-            <p className="text-lg font-extrabold">{totalClients}</p>
+            <p className="text-xs text-muted-foreground">Clientes ativos</p>
+            <p className="text-lg font-semibold">{totalClients}</p>
           </Card>
-          <Card className="p-3 border-0 shadow-soft">
+          <Card className="p-3 border-0">
             <Users className="w-4 h-4 text-primary mb-1" />
-            <p className="text-[11px] text-muted-foreground">Novos</p>
-            <p className="text-lg font-extrabold">{newClients}</p>
+            <p className="text-xs text-muted-foreground">Novos</p>
+            <p className="text-lg font-semibold">{newClients}</p>
           </Card>
-          <Card className="p-3 border-0 shadow-soft">
+          <Card className="p-3 border-0">
             <Award className="w-4 h-4 text-primary mb-1" />
-            <p className="text-[11px] text-muted-foreground">Recompra</p>
-            <p className="text-lg font-extrabold">{repeatRate.toFixed(0)}%</p>
+            <p className="text-xs text-muted-foreground">Recompra</p>
+            <p className="text-lg font-semibold">{repeatRate.toFixed(0)}%</p>
           </Card>
         </div>
 
@@ -393,8 +393,8 @@ export default function Finance() {
           </TabsList>
 
           <TabsContent value="evolution" className="space-y-3 mt-3">
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2">Evolução das vendas</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2">Evolução das vendas</p>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={evolution}>
@@ -407,8 +407,8 @@ export default function Finance() {
                 </ResponsiveContainer>
               </div>
             </Card>
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2 flex items-center gap-1"><Clock className="w-3 h-3" /> Horários de maior volume</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2 flex items-center gap-1"><Clock className="w-3 h-3" /> Horários de maior volume</p>
               <div className="h-48">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={hourData}>
@@ -424,8 +424,8 @@ export default function Finance() {
           </TabsContent>
 
           <TabsContent value="products" className="space-y-3 mt-3">
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2">Categorias mais vendidas</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2">Categorias mais vendidas</p>
               {categoryData.length === 0 ? (
                 <p className="text-xs text-muted-foreground">Sem dados no período.</p>
               ) : (
@@ -443,8 +443,8 @@ export default function Finance() {
               )}
             </Card>
 
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2 flex items-center gap-1"><Award className="w-3 h-3 text-primary" /> Mais vendidos</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2 flex items-center gap-1"><Award className="w-3 h-3 text-primary" /> Mais vendidos</p>
               {topProducts.slice(0, 5).map((p) => (
                 <div key={p.id} className="flex justify-between text-sm py-1.5 border-b last:border-0">
                   <span className="truncate">{p.name}</span>
@@ -454,8 +454,8 @@ export default function Finance() {
               {topProducts.length === 0 && <p className="text-xs text-muted-foreground">—</p>}
             </Card>
 
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2 flex items-center gap-1"><TrendingDown className="w-3 h-3 text-destructive" /> Produtos parados</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2 flex items-center gap-1"><TrendingDown className="w-3 h-3 text-destructive" /> Produtos parados</p>
               {stalest.map((p) => (
                 <div key={p.id} className="flex justify-between text-sm py-1.5 border-b last:border-0">
                   <span className="truncate">{p.name}</span>
@@ -464,8 +464,8 @@ export default function Finance() {
               ))}
             </Card>
 
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2 flex items-center gap-1"><AlertTriangle className="w-3 h-3 text-destructive" /> Estoque baixo</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2 flex items-center gap-1"><AlertTriangle className="w-3 h-3 text-destructive" /> Estoque baixo</p>
               {lowStock.length === 0 ? (
                 <p className="text-xs text-muted-foreground">Nenhum produto com estoque crítico.</p>
               ) : lowStock.map((p) => (
@@ -478,32 +478,32 @@ export default function Finance() {
           </TabsContent>
 
           <TabsContent value="clients" className="space-y-3 mt-3">
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2">Cliente recorrente</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2">Cliente recorrente</p>
               {topClients[0] ? (
                 <div>
-                  <p className="text-lg font-extrabold">{topClients[0].name}</p>
+                  <p className="text-lg font-semibold">{topClients[0].name}</p>
                   <p className="text-xs text-muted-foreground">{topClients[0].email}</p>
                   <p className="text-sm mt-1">{topClients[0].qty} pedidos · {BRL(topClients[0].revenue)}</p>
                 </div>
               ) : <p className="text-xs text-muted-foreground">—</p>}
             </Card>
 
-            <Card className="p-3 border-0 shadow-soft">
+            <Card className="p-3 border-0">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-[11px] text-muted-foreground">Valor médio / cliente</p>
-                  <p className="text-lg font-extrabold">{BRL(avgPerClient)}</p>
+                  <p className="text-xs text-muted-foreground">Valor médio / cliente</p>
+                  <p className="text-lg font-semibold">{BRL(avgPerClient)}</p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-muted-foreground">Taxa de recompra</p>
-                  <p className="text-lg font-extrabold">{repeatRate.toFixed(1)}%</p>
+                  <p className="text-xs text-muted-foreground">Taxa de recompra</p>
+                  <p className="text-lg font-semibold">{repeatRate.toFixed(1)}%</p>
                 </div>
               </div>
             </Card>
 
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2">Top clientes</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2">Top clientes</p>
               {topClients.slice(0, 10).map((c) => (
                 <div key={c.id} className="flex justify-between text-sm py-1.5 border-b last:border-0">
                   <span className="truncate">{c.name}</span>
@@ -515,8 +515,8 @@ export default function Finance() {
           </TabsContent>
 
           <TabsContent value="insights" className="space-y-3 mt-3">
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2">Comparativo</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2">Comparativo</p>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between"><span>Faturamento atual</span><b>{BRL(totals.revenue)}</b></div>
                 <div className="flex justify-between"><span>Período anterior</span><b>{BRL(prevRevenue)}</b></div>
@@ -525,8 +525,8 @@ export default function Finance() {
                 </div>
               </div>
             </Card>
-            <Card className="p-3 border-0 shadow-soft">
-              <p className="text-sm font-bold mb-2">Faturamento por categoria</p>
+            <Card className="p-3 border-0">
+              <p className="text-sm font-semibold mb-2">Faturamento por categoria</p>
               {categoryData.length === 0 ? (
                 <p className="text-xs text-muted-foreground">—</p>
               ) : categoryData.sort((a, b) => b.value - a.value).map((c) => (

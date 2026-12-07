@@ -14,10 +14,10 @@ import { LogOut, QrCode, Leaf, Star, Pencil } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useI18n, type LangCode } from "@/lib/i18n";
 
-const LANGUAGES: { code: LangCode; label: string; flag: string }[] = [
-  { code: "pt-br", label: "Português (BR)", flag: "🇧🇷" },
-  { code: "en-us", label: "English (US)", flag: "🇺🇸" },
-  { code: "es-es", label: "Español (ES)", flag: "🇪🇸" },
+const LANGUAGES: { code: LangCode; label: string }[] = [
+  { code: "pt-br", label: "Português (BR)" },
+  { code: "en-us", label: "English (US)" },
+  { code: "es-es", label: "Español (ES)" },
 ];
 
 function encodeCreds(email: string, password: string) {
@@ -64,13 +64,13 @@ export default function Account() {
 
   return (
     <AppLayout title={t.account.title}>
-      <Card className="p-5 border-0 shadow-soft space-y-3">
+      <Card className="p-5 border-0 space-y-3">
         <div>
           <Label className="text-xs text-muted-foreground">{t.account.name}</Label>
           {editing ? (
             <Input value={name} onChange={(e) => setName(e.target.value)} />
           ) : (
-            <p className="font-bold text-lg">{profile.name}</p>
+            <p className="font-semibold text-lg">{profile.name}</p>
           )}
         </div>
         <div>
@@ -85,11 +85,11 @@ export default function Account() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <Label className="text-xs text-muted-foreground">{t.account.ecoPoints}</Label>
-              <p className="font-bold text-primary flex items-center gap-1"><Leaf className="w-4 h-4" /> {profile.eco_points}</p>
+              <p className="font-semibold text-primary flex items-center gap-1"><Leaf className="w-4 h-4" /> {profile.eco_points}</p>
             </div>
             <div>
               <Label className="text-xs text-muted-foreground">XP</Label>
-              <p className="font-bold text-amber-500 flex items-center gap-1"><Star className="w-4 h-4" /> {profile.xp ?? 0}</p>
+              <p className="font-semibold text-amber-500 flex items-center gap-1"><Star className="w-4 h-4" /> {profile.xp ?? 0}</p>
             </div>
           </div>
         )}
@@ -132,8 +132,8 @@ export default function Account() {
                 }`}
                 aria-pressed={lang === l.code}
               >
-                <span aria-hidden="true">{l.flag}</span>
-                <span className="text-[10px] font-medium uppercase">{l.code}</span>
+
+                <span className="text-xs font-medium">{l.code}</span>
               </button>
             ))}
           </div>

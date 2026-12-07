@@ -103,7 +103,7 @@ export default function ProducerProfile() {
 
   return (
     <AppLayout title={t.producer.title}>
-      <Card className="p-5 border-0 shadow-soft space-y-3">
+      <Card className="p-5 border-0 space-y-3">
         {!existing && (
           <div className="bg-primary/10 text-primary text-sm rounded-md p-3">
             {t.producer.hint}

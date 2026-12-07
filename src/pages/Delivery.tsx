@@ -76,18 +76,18 @@ export default function Delivery() {
       </div>
 
       {list.length === 0 ? (
-        <Card className="p-8 text-center text-muted-foreground border-0 shadow-soft">{t.delivery.empty}</Card>
+        <Card className="p-8 text-center text-muted-foreground border-0">{t.delivery.empty}</Card>
       ) : (
         <div className="space-y-3">
           {list.map((o) => {
             const StatusIcon = ORDER_STATUS_ICONS[o.status as Status] ?? MapPin;
             return (
-            <Card key={o.id} className="p-4 border-0 shadow-soft">
+            <Card key={o.id} className="p-4 border-0">
               <div className="flex justify-between items-start">
                 <p className="text-xs text-muted-foreground">#{o.id.slice(0, 8)}</p>
                 <span className="text-xs font-semibold inline-flex items-center gap-1"><StatusIcon className="w-3.5 h-3.5" aria-hidden="true" />{t.delivery.statuses[o.status as Status]}</span>
               </div>
-              <p className="font-bold mt-1">{t.common.currency} {Number(o.total).toFixed(2)} · {o.method}</p>
+              <p className="font-semibold mt-1">{t.common.currency} {Number(o.total).toFixed(2)} · {o.method}</p>
               <p className="text-sm mt-2 flex items-center gap-1"><MapPin className="w-4 h-4 text-primary shrink-0" /> {o.address}</p>
               <div className="mt-3 flex flex-wrap gap-1">
                 {(o.items as any[]).map((it, i) => (

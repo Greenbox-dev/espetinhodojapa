@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 
 function Section({ icon: Icon, title, subtitle, children }: { icon: typeof Bell; title: string; subtitle: string; children: ReactNode }) {
-  return <section className="border-b border-border pb-6 pt-5 space-y-4"><div className="flex items-center gap-3"><Icon className="size-5 shrink-0 text-primary" aria-hidden="true" /><div className="min-w-0"><h2 className="font-bold text-base">{title}</h2><p className="text-xs text-muted-foreground">{subtitle}</p></div></div>{children}</section>;
+  return <section className="border-b border-border pb-6 pt-5 space-y-4"><div className="flex items-center gap-3"><Icon className="size-5 shrink-0 text-primary" aria-hidden="true" /><div className="min-w-0"><h2 className="font-semibold text-base">{title}</h2><p className="text-xs text-muted-foreground">{subtitle}</p></div></div>{children}</section>;
 }
 function Toggle({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (value: boolean) => void }) {
   return <div className="flex items-center justify-between gap-4"><Label htmlFor={id} className="text-sm leading-relaxed">{label}</Label><Switch id={id} checked={checked} onCheckedChange={onChange} className="shrink-0" /></div>;

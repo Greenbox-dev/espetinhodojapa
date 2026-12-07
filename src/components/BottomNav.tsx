@@ -22,16 +22,16 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-4 inset-x-0 bg-card border border-border z-40 max-w-md mx-auto rounded-3xl shadow-elevated" aria-label="Navegação principal">
-      <div className="flex h-18 px-2">
+    <nav className="fixed inset-x-0 bottom-0 border-t bg-card z-40" aria-label="Navegação principal">
+      <div className="app-container flex h-16 max-w-xl">
         {items.map((item) => {
           const Icon = item.icon;
           const active = (pathname.replace(/\/$/, "") || "/") === item.to;
           return (
-            <Link key={item.to} to={item.to} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 relative transition ${active ? "text-primary" : "text-muted-foreground"}`}>
-              <Icon className="w-5 h-5" strokeWidth={active ? 2.5 : 2} />
-              <span className={`text-[10px] ${active ? "font-bold" : "font-medium"}`}>{item.label}</span>
-              {"badge" in item && !!item.badge && item.badge > 0 && <span className="absolute top-1 right-1/4 bg-destructive text-destructive-foreground text-[10px] font-bold rounded-full min-w-[18px] h-[18px] grid place-items-center px-1">{item.badge}</span>}
+            <Link key={item.to} to={item.to} className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 relative transition-colors ${active ? "text-primary" : "text-muted-foreground"}`}>
+              <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+              <span className={`text-xs ${active ? "font-bold" : "font-medium"}`}>{item.label}</span>
+              {"badge" in item && !!item.badge && item.badge > 0 && <span className="absolute top-1 right-1/4 bg-destructive text-destructive-foreground text-xs font-semibold rounded-full min-w-[18px] h-[18px] grid place-items-center px-1">{item.badge}</span>}
               {active && <div className="absolute top-0 w-8 h-1 bg-primary rounded-b-full" />}
             </Link>
           );

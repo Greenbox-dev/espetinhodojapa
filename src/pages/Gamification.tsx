@@ -100,31 +100,31 @@ export default function Gamification() {
       <AnimatePresence>
         {showLevelUp && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 pointer-events-none"
           >
-            <Card className="p-8 border-0 shadow-elevated text-center gradient-card-eco text-primary-foreground">
+            <Card className="p-8 border text-center bg-card text-foreground">
               <Icon name="Sparkles" className="w-12 h-12 mx-auto mb-2" />
               <p className="text-sm opacity-80">Novo nível</p>
-              <p className="text-3xl font-extrabold">{showLevelUp}</p>
+              <p className="text-3xl font-semibold">{showLevelUp}</p>
             </Card>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Level card */}
-      <Card className="gradient-card-eco border-0 p-6 text-primary-foreground mb-4">
+      <Card className="bg-card border p-6 text-foreground mb-4">
         <div className="flex items-center gap-3 mb-3">
           <div className={`w-12 h-12 rounded-full ${current.color} flex items-center justify-center`}>
             <Icon name={current.icon} className="w-6 h-6 text-white" />
           </div>
           <div className="flex-1">
             <p className="text-xs opacity-80">Nível atual</p>
-            <p className="text-2xl font-extrabold">{current.name}</p>
+            <p className="text-2xl font-semibold">{current.name}</p>
           </div>
           <div className="text-right">
             <p className="text-xs opacity-80">XP</p>
-            <p className="text-xl font-extrabold">{profile.xp ?? 0}</p>
+            <p className="text-xl font-semibold">{profile.xp ?? 0}</p>
           </div>
         </div>
         <Progress value={progress} className="h-2 bg-white/20" />
@@ -135,21 +135,21 @@ export default function Gamification() {
 
       {/* Balances */}
       <div className="grid grid-cols-2 gap-3 mb-4">
-        <Card className="p-4 border-0 shadow-soft">
+        <Card className="p-4 border-0">
           <div className="flex items-center gap-2 mb-1">
             <Icon name="Leaf" className="w-4 h-4 text-primary" />
             <p className="text-xs text-muted-foreground">Pontos G (moeda)</p>
           </div>
-          <p className="text-2xl font-extrabold">{profile.eco_points}</p>
-          <p className="text-[10px] text-muted-foreground mt-1">Troque por cupons e brindes</p>
+          <p className="text-2xl font-semibold">{profile.eco_points}</p>
+          <p className="text-xs text-muted-foreground mt-1">Troque por cupons e brindes</p>
         </Card>
-        <Card className="p-4 border-0 shadow-soft">
+        <Card className="p-4 border-0">
           <div className="flex items-center gap-2 mb-1">
             <Icon name="Star" className="w-4 h-4 text-amber-500" />
             <p className="text-xs text-muted-foreground">XP (experiência)</p>
           </div>
-          <p className="text-2xl font-extrabold">{profile.xp ?? 0}</p>
-          <p className="text-[10px] text-muted-foreground mt-1">Evolua de nível e ranking</p>
+          <p className="text-2xl font-semibold">{profile.xp ?? 0}</p>
+          <p className="text-xs text-muted-foreground mt-1">Evolua de nível e ranking</p>
         </Card>
       </div>
 
@@ -171,7 +171,7 @@ export default function Gamification() {
             const done = prog >= m.target;
             const claimed = um?.claimed;
             return (
-              <Card key={m.id} className="p-4 border-0 shadow-soft">
+              <Card key={m.id} className="p-4 border-0">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <Icon name={m.icon} className="w-5 h-5 text-primary" />
@@ -179,7 +179,7 @@ export default function Gamification() {
                   <div className="flex-1">
                     <div className="flex justify-between items-start">
                       <div>
-                        <p className="font-bold text-sm">{m.name}</p>
+                        <p className="font-semibold text-sm">{m.name}</p>
                         <p className="text-xs text-muted-foreground">{m.description}</p>
                       </div>
                       <span className="text-xs font-semibold text-primary shrink-0 ml-2">+{m.reward_points} XP</span>
@@ -188,7 +188,7 @@ export default function Gamification() {
                       <Progress value={(prog / m.target) * 100} className="h-1.5 flex-1" />
                       <span className="text-xs font-medium tabular-nums">{prog}/{m.target}</span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground mt-1 capitalize">
+                    <p className="text-xs text-muted-foreground mt-1 capitalize">
                       {m.period === "weekly" ? "Semanal" : "Mensal"}
                     </p>
                     {done && !claimed && (
@@ -207,50 +207,50 @@ export default function Gamification() {
             {achievements.map((a) => {
               const ok = unlocked.has(a.id);
               return (
-                <motion.div key={a.id} whileHover={{ scale: 1.02 }}>
-                  <Card className={`p-4 border-0 shadow-soft text-center transition ${ok ? "" : "opacity-50 grayscale"}`}>
+                <div key={a.id}>
+                  <Card className={`p-4 border-0 text-center transition ${ok ? "" : "opacity-50 grayscale"}`}>
                     <div className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2 ${ok ? "bg-primary/15" : "bg-muted"}`}>
                       <Icon name={a.icon} className={`w-6 h-6 ${ok ? "text-primary" : "text-muted-foreground"}`} />
                     </div>
-                    <p className="font-bold text-xs">{a.name}</p>
-                    <p className="text-[10px] text-muted-foreground mt-1">{a.description}</p>
-                    {a.points > 0 && <p className="text-[10px] text-primary font-semibold mt-1">+{a.points} XP</p>}
-                    {!ok && <p className="text-[10px] text-muted-foreground mt-1">Bloqueada</p>}
+                    <p className="font-semibold text-xs">{a.name}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{a.description}</p>
+                    {a.points > 0 && <p className="text-xs text-primary font-semibold mt-1">+{a.points} XP</p>}
+                    {!ok && <p className="text-xs text-muted-foreground mt-1">Bloqueada</p>}
                   </Card>
-                </motion.div>
+                </div>
               );
             })}
           </div>
         </TabsContent>
 
         <TabsContent value="impact" className="mt-3 grid grid-cols-2 gap-3">
-          <Card className="p-4 border-0 shadow-soft">
+          <Card className="p-4 border-0">
             <Icon name="Wind" className="w-6 h-6 text-primary mb-2" />
             <p className="text-xs text-muted-foreground">CO₂ economizado</p>
-            <p className="text-xl font-extrabold">{((impact?.co2_saved_g ?? 0) / 1000).toFixed(2)} kg</p>
+            <p className="text-xl font-semibold">{((impact?.co2_saved_g ?? 0) / 1000).toFixed(2)} kg</p>
           </Card>
-          <Card className="p-4 border-0 shadow-soft">
+          <Card className="p-4 border-0">
             <Icon name="Users" className="w-6 h-6 text-primary mb-2" />
             <p className="text-xs text-muted-foreground">Produtores apoiados</p>
-            <p className="text-xl font-extrabold">{impact?.producers_supported ?? 0}</p>
+            <p className="text-xl font-semibold">{impact?.producers_supported ?? 0}</p>
           </Card>
-          <Card className="p-4 border-0 shadow-soft">
+          <Card className="p-4 border-0">
             <Icon name="Leaf" className="w-6 h-6 text-primary mb-2" />
             <p className="text-xs text-muted-foreground">Itens orgânicos</p>
-            <p className="text-xl font-extrabold">{impact?.organic_items ?? 0}</p>
+            <p className="text-xl font-semibold">{impact?.organic_items ?? 0}</p>
           </Card>
-          <Card className="p-4 border-0 shadow-soft">
+          <Card className="p-4 border-0">
             <Icon name="Package" className="w-6 h-6 text-primary mb-2" />
             <p className="text-xs text-muted-foreground">Compras realizadas</p>
-            <p className="text-xl font-extrabold">{impact?.total_orders ?? 0}</p>
+            <p className="text-xl font-semibold">{impact?.total_orders ?? 0}</p>
           </Card>
         </TabsContent>
 
         <TabsContent value="ranking" className="mt-3 space-y-2">
-          <Card className="p-4 border-0 shadow-soft bg-primary/5">
+          <Card className="p-4 border-0 bg-primary/5">
             <p className="text-xs text-muted-foreground">Sua posição neste mês</p>
             <div className="flex items-center justify-between mt-1">
-              <p className="text-2xl font-extrabold">{myRank >= 0 ? `#${myRank + 1}` : "—"}</p>
+              <p className="text-2xl font-semibold">{myRank >= 0 ? `#${myRank + 1}` : "—"}</p>
               {myDiv.name && (
                 <div className="flex items-center gap-1">
                   <Icon name="Medal" className={`w-6 h-6 ${myDiv.color}`} />
@@ -263,15 +263,15 @@ export default function Gamification() {
             const d = divisionForRank(i + 1);
             const mine = r.user_id === profile.id;
             return (
-              <Card key={r.user_id} className={`p-3 border-0 shadow-soft flex items-center gap-3 ${mine ? "ring-2 ring-primary" : ""}`}>
-                <div className="w-8 text-center font-bold text-sm">
+              <Card key={r.user_id} className={`p-3 border-0 flex items-center gap-3 ${mine ? "ring-2 ring-primary" : ""}`}>
+                <div className="w-8 text-center font-semibold text-sm">
                   {d.name ? <Icon name="Medal" className={`w-5 h-5 mx-auto ${d.color}`} /> : `#${i + 1}`}
                 </div>
                 <div className="flex-1">
                   <p className="font-semibold text-sm">{r.name ?? "Cliente"}</p>
                   {d.name && <p className={`text-[10px] font-semibold ${d.color}`}>{d.name}</p>}
                 </div>
-                <p className="font-bold text-primary text-sm">{r.total_points} XP</p>
+                <p className="font-semibold text-primary text-sm">{r.total_points} XP</p>
               </Card>
             );
           })}
@@ -281,10 +281,10 @@ export default function Gamification() {
         <TabsContent value="history" className="mt-3 space-y-2">
           {txs.length === 0 && <p className="text-sm text-muted-foreground text-center py-6">Sem movimentações.</p>}
           {txs.map((t) => (
-            <Card key={t.id} className="p-3 border-0 shadow-soft flex justify-between items-center">
+            <Card key={t.id} className="p-3 border-0 flex justify-between items-center">
               <div>
                 <p className="text-sm font-semibold">{t.reason}</p>
-                <p className="text-[10px] text-muted-foreground">{new Date(t.created_at).toLocaleString()}</p>
+                <p className="text-xs text-muted-foreground">{new Date(t.created_at).toLocaleString()}</p>
               </div>
               <span className={`font-bold text-sm ${t.amount > 0 ? "text-primary" : "text-destructive"}`}>
                 {t.amount > 0 ? "+" : ""}{t.amount}
