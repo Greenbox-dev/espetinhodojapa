@@ -1,0 +1,4 @@
+For the skewer stall, keep pickup orders in public.orders with a sequential order_number and fulfillment_type retirada; derive queue position from waiting orders in arrival order, and advance status only through the owner's RLS-protected queue actions.
+Use lucide-react as the sole interface icon library, and keep shared order-status icons in src/lib/ui-icons.ts so all order views agree.
+Load Leaflet dynamically inside LocationPicker's effect so browser-only imports stay out of the initial bundle; shared coordinate types live in src/lib/shipping.ts.
+Calculate shipping through an authenticated Supabase call to public.calculate_delivery_shipping; the order insert trigger rechecks and persists the quote to prevent client-supplied freight manipulation. Sum one band charge per distinct farm because carts can contain multiple origins; do not seed rates without the user's prices.
