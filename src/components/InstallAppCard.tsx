@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from "react";
-import { Download, Smartphone } from "lucide-react";
+import { Download, Share, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -11,6 +11,10 @@ import {
 } from "@/components/ui/dialog";
 import { getInstallState, promptForInstall, subscribeToInstall } from "@/lib/pwa";
 
+const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(navigator.userAgent);
+
 export default function InstallAppCard() {
   const { installed } = useSyncExternalStore(subscribeToInstall, getInstallState);
   const [showHelp, setShowHelp] = useState(false);
@@ -18,10 +22,12 @@ export default function InstallAppCard() {
   if (installed) return null;
 
   const install = async () => {
-    try {
-      if (await promptForInstall()) return;
-    } catch {
-      // Manual instructions remain available if the browser rejects the prompt.
+    if (!isAppleMobile) {
+      try {
+        if (await promptForInstall()) return;
+      } catch {
+        // Offer the browser menu when the native confirmation is unavailable.
+      }
     }
     setShowHelp(true);
   };
@@ -36,19 +42,22 @@ export default function InstallAppCard() {
         <p className="text-sm text-muted-foreground">Abra o cardápio e acompanhe seus pedidos pelo ícone do app.</p>
       </div>
       <Button type="button" className="h-10 w-full sm:w-auto" onClick={install}>
-        <Download aria-hidden="true" /> Instalar aplicativo
+        {isAppleMobile
+          ? <><Share aria-hidden="true" /> Como instalar no iPhone ou iPad</>
+          : <><Download aria-hidden="true" /> Instalar aplicativo</>}
       </Button>
       <Dialog open={showHelp} onOpenChange={setShowHelp}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Como instalar o aplicativo</DialogTitle>
-            <DialogDescription>Abra o site no navegador do seu aparelho e siga a opção abaixo.</DialogDescription>
+            <DialogTitle>{isAppleMobile ? "Instalar no iPhone ou iPad" : "Como instalar o aplicativo"}</DialogTitle>
+            <DialogDescription>
+              {isAppleMobile
+                ? "No Safari, toque em Compartilhar, depois em Adicionar à Tela de Início e em Adicionar."
+                : isAndroid
+                  ? "Abra o site no Chrome e toque no menu ⋮ → Instalar app ou Adicionar à tela inicial."
+                  : "No Chrome ou Edge, procure a opção de instalar este site na barra de endereço ou no menu."}
+            </DialogDescription>
           </DialogHeader>
-          <dl className="space-y-3 text-sm">
-            <div><dt className="font-semibold">iPhone ou iPad</dt><dd>No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</dd></div>
-            <div><dt className="font-semibold">Android</dt><dd>No Chrome, abra o menu ⋮ e escolha Instalar app ou Adicionar à tela inicial.</dd></div>
-            <div><dt className="font-semibold">Computador</dt><dd>No Chrome ou Edge, procure a opção de instalar este site na barra de endereço ou no menu.</dd></div>
-          </dl>
         </DialogContent>
       </Dialog>
     </Card>
