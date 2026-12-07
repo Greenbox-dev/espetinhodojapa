@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/site-url";
 import { useState } from "react";
+import InstallAppCard from "@/components/InstallAppCard";
 import AppLayout from "@/components/AppLayout";
 import { useAuth } from "@/hooks/useAuth";
 import { Card } from "@/components/ui/card";
@@ -147,6 +148,8 @@ export default function Account() {
           </div>
         </div>
       </Card>
+
+      {profile.user_type === "cliente" && <InstallAppCard />}
 
       <Button variant="destructive" className="w-full mt-4 h-12" onClick={async () => { await signOut(); navigate("/auth"); }}>
         <LogOut className="w-4 h-4 mr-2" /> {t.account.signOut}

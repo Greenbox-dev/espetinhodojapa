@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@/lib/rr-compat";
 import { ArrowRight, ChefHat, ClipboardList, Flame, ListOrdered, PackageCheck, Plus, ShoppingBasket, ShoppingCart, User } from "lucide-react";
+import InstallAppCard from "@/components/InstallAppCard";
 import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -81,6 +82,8 @@ export default function Home() {
             </Link>
           </Button>
         </section>
+
+        <InstallAppCard />
 
         <section aria-labelledby="activity-heading">
           <h2 id="activity-heading" className="mb-3 text-xl font-semibold">{isOwner ? "Movimento da barraquinha" : "Seus pedidos"}</h2>
