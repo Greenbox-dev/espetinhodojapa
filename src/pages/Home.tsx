@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@/lib/rr-compat";
-import { ArrowRight, ChefHat, ClipboardList, Flame, ListOrdered, PackageCheck, Plus, ShoppingBasket, User } from "lucide-react";
+import { ArrowRight, ChefHat, ClipboardList, Flame, ListOrdered, PackageCheck, Plus, ShoppingBasket, ShoppingCart, User } from "lucide-react";
 import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -41,67 +41,63 @@ export default function Home() {
 
   const isOwner = profile.user_type === "produtor";
 
+  const shortcuts = isOwner
+    ? [
+        { to: "/orders", icon: ChefHat, label: "Fila de pedidos" },
+        { to: "/catalog", icon: Plus, label: "Cardápio" },
+        { to: "/account", icon: User, label: "Minha conta" },
+      ]
+    : [
+        { to: "/marketplace", icon: ShoppingBasket, label: "Cardápio" },
+        { to: "/orders", icon: ClipboardList, label: "Meus pedidos" },
+        { to: "/cart", icon: ShoppingCart, label: "Carrinho" },
+        { to: "/account", icon: User, label: "Minha conta" },
+      ];
+
   return (
     <AppLayout>
-      <div className="space-y-5">
-        <section className="rounded-xl border bg-card p-6 sm:p-8">
-          <div className="relative">
-            <h1 className="text-4xl font-semibold leading-tight">{isOwner ? "Fila da barraquinha" : "Espetinhos para retirada"}</h1>
-            <p className="mt-2 text-sm text-muted-foreground max-w-md">
-              {isOwner ? "Acompanhe os pedidos e mantenha a fila andando." : "Escolha seus espetinhos e acompanhe tudo pela fila."}
-            </p>
-            <Link to={isOwner ? "/orders" : "/marketplace"}>
-              <Button className="mt-5 h-11 px-5 font-semibold">
-                {isOwner ? "Abrir fila de pedidos" : "Fazer meu pedido"}<ArrowRight aria-hidden="true" />
-              </Button>
+      <div className="space-y-6">
+        <section aria-label="Acesso rápido" className={`grid gap-2 sm:gap-4 ${isOwner ? "grid-cols-3" : "grid-cols-4"}`}>
+          {shortcuts.map(({ to, icon: Icon, label }) => (
+            <Link key={to} to={to} className="flex min-w-0 flex-col items-center gap-2 rounded-xl border bg-card px-1 py-3 text-center transition-colors hover:border-primary/40 hover:bg-accent/40 sm:py-4">
+              <span className="grid size-10 place-items-center rounded-lg bg-accent text-primary">
+                <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+              </span>
+              <span className="text-xs font-semibold sm:text-sm">{label}</span>
             </Link>
+          ))}
+        </section>
+
+        <section className="rounded-2xl bg-primary px-5 py-5 text-primary-foreground sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-7">
+          <div>
+            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{isOwner ? "Fila da barraquinha" : "Espetinhos para retirada"}</h1>
+            <p className="mt-1 text-sm text-primary-foreground/90">
+              {isOwner ? "Acompanhe os pedidos em ordem de chegada" : "Peça pelo site e retire na barraquinha"}
+            </p>
           </div>
+          <Button asChild className="mt-4 h-10 rounded-full bg-primary-foreground px-4 font-semibold text-primary hover:bg-primary-foreground/90 sm:mt-0">
+            <Link to={isOwner ? "/orders" : "/marketplace"}>
+              {isOwner ? "Abrir fila de pedidos" : "Ver cardápio"}<ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
         </section>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Card className="p-4">
-            <ListOrdered className="w-4 h-4 text-muted-foreground mb-3" aria-hidden="true" />
-            <p className="text-3xl font-semibold">{isOwner ? waitingOrders : activeOrders}</p>
-            <p className="text-xs text-muted-foreground mt-1">{isOwner ? "aguardando na fila" : "pedidos em andamento"}</p>
+        <section aria-labelledby="activity-heading">
+          <h2 id="activity-heading" className="mb-3 text-xl font-semibold">{isOwner ? "Movimento da barraquinha" : "Seus pedidos"}</h2>
+          <Card className="divide-y">
+            <div className="flex items-center gap-3 px-4 py-3">
+              <ListOrdered size={19} className="shrink-0 text-primary" aria-hidden="true" />
+              <p className="flex-1 text-sm">{isOwner ? "Aguardando na fila" : "Em andamento"}</p>
+              <p className="text-lg font-semibold">{isOwner ? waitingOrders : activeOrders}</p>
+            </div>
+            <div className="flex items-center gap-3 px-4 py-3">
+              {isOwner ? <ShoppingBasket size={19} className="shrink-0 text-primary" aria-hidden="true" /> : <PackageCheck size={19} className="shrink-0 text-primary" aria-hidden="true" />}
+              <p className="flex-1 text-sm">{isOwner ? "Itens no cardápio" : activeOrders > 0 ? "Acompanhe o preparo em Meus pedidos" : "Nenhum pedido em preparo agora"}</p>
+              {isOwner && <p className="text-lg font-semibold">{menuItems}</p>}
+            </div>
           </Card>
-          <Card className="p-4">
-            {isOwner ? <ShoppingBasket className="w-4 h-4 text-muted-foreground mb-3" /> : <PackageCheck className="w-4 h-4 text-muted-foreground mb-3" />}
-            <p className="text-3xl font-semibold">{isOwner ? menuItems : activeOrders > 0 ? "✓" : "—"}</p>
-            <p className="text-xs text-muted-foreground mt-1">{isOwner ? "itens no cardápio" : activeOrders > 0 ? "acompanhe por aqui" : "nenhum pedido agora"}</p>
-          </Card>
-        </div>
-
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold">Atalhos</h2>
-          {isOwner ? (
-            <>
-              <HomeLink to="/orders" icon={ChefHat} title="Fila de pedidos" description="Iniciar preparo e avisar quando estiver pronto" />
-              <HomeLink to="/catalog" icon={Plus} title="Gerenciar cardápio" description="Adicionar espetinhos, preços e estoque" />
-            </>
-          ) : (
-            <>
-              <HomeLink to="/marketplace" icon={ShoppingBasket} title="Ver cardápio" description="Espetinhos, acompanhamentos e bebidas" />
-              <HomeLink to="/orders" icon={ClipboardList} title="Acompanhar meu pedido" description="Veja sua posição na fila e o preparo" />
-            </>
-          )}
         </section>
-
-        <Link to="/account" className="flex items-center justify-center gap-2 py-2 text-sm font-semibold text-muted-foreground">
-          <User className="w-4 h-4" /> Minha conta
-        </Link>
       </div>
     </AppLayout>
-  );
-}
-
-function HomeLink({ to, icon: Icon, title, description }: { to: string; icon: typeof ChefHat; title: string; description: string }) {
-  return (
-    <Link to={to} className="block rounded-xl">
-      <Card className="p-4 flex items-center gap-4 hover:border-primary/40 transition-colors">
-        <span className="w-10 h-10 rounded-md bg-secondary text-secondary-foreground grid place-items-center shrink-0"><Icon size={18} strokeWidth={1.5} aria-hidden="true" /></span>
-        <span className="flex-1"><strong className="block text-sm">{title}</strong><span className="block text-xs text-muted-foreground mt-1">{description}</span></span>
-        <ArrowRight className="w-4 h-4 text-muted-foreground" />
-      </Card>
-    </Link>
   );
 }

@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { useNavigate } from "@/lib/rr-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { LogOut, QrCode, Leaf, Star, Pencil } from "lucide-react";
+import { ChevronRight, LogOut, QrCode, Leaf, Star, Pencil, User } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useI18n, type LangCode } from "@/lib/i18n";
 
@@ -64,8 +64,15 @@ export default function Account() {
 
   return (
     <AppLayout title={t.account.title}>
-      <Card className="p-5 border-0 space-y-3">
-        <div>
+      <div className="mb-5 flex items-center gap-3">
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-primary"><User size={22} aria-hidden="true" /></span>
+        <div className="min-w-0">
+          <h1 className="break-words text-2xl font-semibold">{profile.name}</h1>
+          <p className="break-all text-sm text-muted-foreground">{profile.email}</p>
+        </div>
+      </div>
+      <Card className="divide-y overflow-hidden">
+        <div className="px-4 py-3">
           <Label className="text-xs text-muted-foreground">{t.account.name}</Label>
           {editing ? (
             <Input value={name} onChange={(e) => setName(e.target.value)} />
@@ -73,16 +80,16 @@ export default function Account() {
             <p className="font-semibold text-lg">{profile.name}</p>
           )}
         </div>
-        <div>
+        <div className="px-4 py-3">
           <Label className="text-xs text-muted-foreground">{t.account.email}</Label>
           <p className="font-medium">{profile.email}</p>
         </div>
-        <div>
+        <div className="px-4 py-3">
           <Label className="text-xs text-muted-foreground">{t.account.accountType}</Label>
           <p className="font-medium capitalize">{profile.user_type}</p>
         </div>
         {profile.user_type === "cliente" && (
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 px-4 py-3">
             <div>
               <Label className="text-xs text-muted-foreground">{t.account.ecoPoints}</Label>
               <p className="font-semibold text-primary flex items-center gap-1"><Leaf className="w-4 h-4" /> {profile.eco_points}</p>
@@ -94,18 +101,18 @@ export default function Account() {
           </div>
         )}
         {editing ? (
-          <div className="flex gap-2">
+          <div className="flex gap-2 px-4 py-3">
             <Button onClick={save} className="flex-1">{t.account.save}</Button>
             <Button variant="outline" onClick={() => { setEditing(false); setName(profile.name); }}>{t.account.cancel}</Button>
           </div>
         ) : (
-          <Button variant="outline" className="w-full" onClick={() => setEditing(true)}><Pencil className="w-4 h-4 mr-2" aria-hidden="true" />{t.account.edit}</Button>
+          <Button variant="ghost" className="h-auto min-h-12 w-full justify-start rounded-none px-4" onClick={() => setEditing(true)}><Pencil className="w-4 h-4 text-primary" aria-hidden="true" />{t.account.edit}<ChevronRight className="ml-auto text-muted-foreground" aria-hidden="true" /></Button>
         )}
 
         <Button
           type="button"
-          variant="outline"
-          className="w-full gap-2"
+          variant="ghost"
+          className="h-auto min-h-12 w-full justify-start rounded-none px-4"
           onClick={() => {
             setQrToken(null);
             setQrEmail(profile.email);
@@ -113,11 +120,12 @@ export default function Account() {
             setQrOpen(true);
           }}
         >
-          <QrCode className="w-4 h-4" />
+          <QrCode className="w-4 h-4 text-primary" aria-hidden="true" />
           {t.account.qrButton}
+          <ChevronRight className="ml-auto text-muted-foreground" aria-hidden="true" />
         </Button>
 
-        <div className="pt-2">
+        <div className="px-4 py-3">
           <Label className="text-xs text-muted-foreground">{t.account.language}</Label>
           <div className="grid grid-cols-3 gap-2 mt-1">
             {LANGUAGES.map((l) => (

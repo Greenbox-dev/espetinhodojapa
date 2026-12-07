@@ -46,8 +46,8 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
       <header className="sticky top-0 z-30 bg-card border-b border-border">
         <div className="app-container h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 min-w-0">
-            <span className="w-9 h-9 rounded-md bg-secondary text-primary grid place-items-center shrink-0"><Flame size={18} strokeWidth={1.5} aria-hidden="true" /></span>
-            <span className="min-w-0"><strong className="block font-display text-lg leading-none truncate">{title ?? "Espetinho do Japa"}</strong></span>
+            <span className="w-9 h-9 rounded-lg bg-primary text-primary-foreground grid place-items-center shrink-0"><Flame size={18} strokeWidth={1.5} aria-hidden="true" /></span>
+            <span className="min-w-0"><strong className="block truncate text-lg font-semibold leading-tight">{title ?? "Espetinho do Japa"}</strong></span>
           </Link>
           <Popover open={open} onOpenChange={(value) => { setOpen(value); if (value) void markAllRead(); }}>
             <PopoverTrigger asChild>
