@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Flame } from "lucide-react";
 import { useNavigate } from "@/lib/rr-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { siteUrl } from "@/lib/site-url";
@@ -62,7 +61,7 @@ export default function Auth() {
       <div className="w-full max-w-md rounded-2xl border bg-card">
         <div className="p-5 sm:p-8">
           <div className="mb-6 text-center text-foreground">
-            <span className="mx-auto size-12 rounded-xl bg-primary text-primary-foreground grid place-items-center"><Flame size={20} strokeWidth={1.5} aria-hidden="true" /></span>
+            <img src={`${import.meta.env.BASE_URL}app-icon-192.png`} alt="" width={104} height={104} className="mx-auto size-26 object-contain" />
             <h1 className="font-display text-4xl font-semibold mt-3">Espetinho do Japa</h1>
             <p className="text-sm opacity-75 mt-2">Pedidos para retirada</p>
           </div>
