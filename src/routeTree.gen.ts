@@ -23,6 +23,7 @@ import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ProducerProfileRouteImport } from './routes/producer-profile'
 import { Route as RecurringRouteImport } from './routes/recurring'
+import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as RestaurantProfileRouteImport } from './routes/restaurant-profile'
 import { Route as RewardsRouteImport } from './routes/rewards'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -97,6 +98,11 @@ const RecurringRoute = RecurringRouteImport.update({
   path: '/recurring',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RestaurantProfileRoute = RestaurantProfileRouteImport.update({
   id: '/restaurant-profile',
   path: '/restaurant-profile',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/orders': typeof OrdersRoute
   '/producer-profile': typeof ProducerProfileRoute
   '/recurring': typeof RecurringRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/restaurant-profile': typeof RestaurantProfileRoute
   '/rewards': typeof RewardsRoute
   '/settings': typeof SettingsRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/orders': typeof OrdersRoute
   '/producer-profile': typeof ProducerProfileRoute
   '/recurring': typeof RecurringRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/restaurant-profile': typeof RestaurantProfileRoute
   '/rewards': typeof RewardsRoute
   '/settings': typeof SettingsRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/orders': typeof OrdersRoute
   '/producer-profile': typeof ProducerProfileRoute
   '/recurring': typeof RecurringRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/restaurant-profile': typeof RestaurantProfileRoute
   '/rewards': typeof RewardsRoute
   '/settings': typeof SettingsRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/producer-profile'
     | '/recurring'
+    | '/redefinir-senha'
     | '/restaurant-profile'
     | '/rewards'
     | '/settings'
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/producer-profile'
     | '/recurring'
+    | '/redefinir-senha'
     | '/restaurant-profile'
     | '/rewards'
     | '/settings'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/producer-profile'
     | '/recurring'
+    | '/redefinir-senha'
     | '/restaurant-profile'
     | '/rewards'
     | '/settings'
@@ -246,6 +258,7 @@ export interface RootRouteChildren {
   OrdersRoute: typeof OrdersRoute
   ProducerProfileRoute: typeof ProducerProfileRoute
   RecurringRoute: typeof RecurringRoute
+  RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   RestaurantProfileRoute: typeof RestaurantProfileRoute
   RewardsRoute: typeof RewardsRoute
   SettingsRoute: typeof SettingsRoute
@@ -351,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecurringRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/redefinir-senha': {
+      id: '/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/redefinir-senha'
+      preLoaderRoute: typeof RedefinirSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/restaurant-profile': {
       id: '/restaurant-profile'
       path: '/restaurant-profile'
@@ -390,6 +410,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrdersRoute: OrdersRoute,
   ProducerProfileRoute: ProducerProfileRoute,
   RecurringRoute: RecurringRoute,
+  RedefinirSenhaRoute: RedefinirSenhaRoute,
   RestaurantProfileRoute: RestaurantProfileRoute,
   RewardsRoute: RewardsRoute,
   SettingsRoute: SettingsRoute,

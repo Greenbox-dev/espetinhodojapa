@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@/lib/rr-compat";
 import { ArrowRight, ChefHat, ClipboardList, Flame, ListOrdered, PackageCheck, Plus, ShoppingBasket, ShoppingCart, User } from "lucide-react";
+import CounterOrderCard from "@/components/CounterOrderCard";
 import InstallAppCard from "@/components/InstallAppCard";
 import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
@@ -83,6 +84,7 @@ export default function Home() {
           </Button>
         </section>
 
+        {isOwner && <CounterOrderCard producerId={profile.id} />}
         <InstallAppCard />
 
         <section aria-labelledby="activity-heading">

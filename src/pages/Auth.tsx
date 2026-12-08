@@ -1,3 +1,4 @@
+import RecoverPasswordDialog from "@/components/RecoverPasswordDialog";
 import { useState } from "react";
 import { useNavigate } from "@/lib/rr-compat";
 import { supabase } from "@/integrations/supabase/client";
@@ -87,8 +88,7 @@ export default function Auth() {
               <div><Label htmlFor="password">Senha</Label><Input id="password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Mínimo de 6 caracteres" /></div>
               <Button type="submit" className="w-full h-12 text-base font-semibold" disabled={loading}>{loading ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar minha conta"}</Button>
             </form>
-
-
+            {mode === "login" && <RecoverPasswordDialog initialEmail={email} className="mt-2 w-full text-primary" />}
           </div>
           <p className="mt-6 text-center text-xs text-muted-foreground">© 2026 Espetinho do Japa · v3.17.2</p>
         </div>

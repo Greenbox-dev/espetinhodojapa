@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/site-url";
 import { useState } from "react";
+import RecoverPasswordDialog from "@/components/RecoverPasswordDialog";
 import CounterOrderCard from "@/components/CounterOrderCard";
 import InstallAppCard from "@/components/InstallAppCard";
 import AppLayout from "@/components/AppLayout";
@@ -127,6 +128,8 @@ export default function Account() {
           {t.account.qrButton}
           <ChevronRight className="ml-auto text-muted-foreground" aria-hidden="true" />
         </Button>
+
+        <RecoverPasswordDialog initialEmail={profile.email} className="h-12 w-full justify-start rounded-none px-4" />
 
         <div className="px-4 py-3">
           <Label className="text-xs text-muted-foreground">{t.account.language}</Label>

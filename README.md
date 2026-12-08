@@ -26,6 +26,10 @@ O workflow ajusta os links e os arquivos ao subdiretório informado pelo GitHub 
 
 Em **Authentication → URL Configuration**, configure a URL final do Pages, com a barra no fim, como **Site URL** e inclua essa URL na lista de redirecionamentos. Inclua também a URL local para desenvolvimento. Para o botão de login com Google, habilite o provedor Google em **Authentication → Providers**.
 
+### Recuperar senha
+
+Adicione `https://greenbox-dev.github.io/espetinhodojapa/redefinir-senha/` em **Authentication → URL Configuration → Redirect URLs**. Para testar um ambiente local, adicione também o endereço local da mesma rota. O Supabase precisa estar configurado para enviar os e-mails de redefinição aos usuários do site.
+
 ### Criar o banco em um projeto vazio
 
 1. No painel do novo projeto, abra **SQL Editor → New query**, cole e execute

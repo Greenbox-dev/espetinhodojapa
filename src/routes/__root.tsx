@@ -30,7 +30,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const isAuth = pathname.replace(/\/$/, "") === "/auth";
+  const isAuth = ["/auth", "/redefinir-senha"].includes(pathname.replace(/\/$/, ""));
   return (
     <QueryClientProvider client={queryClient}><AuthProvider><I18nProvider><TooltipProvider>{isAuth ? <Outlet /> : <div className="min-h-screen"><Outlet /><BottomNav /></div>}<Sonner /></TooltipProvider></I18nProvider></AuthProvider></QueryClientProvider>
   );

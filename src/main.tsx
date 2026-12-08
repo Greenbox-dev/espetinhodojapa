@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { supabaseConfigured } from "@/integrations/supabase/client";
 import { getRouter } from "./router";
+import "./lib/password-recovery";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
