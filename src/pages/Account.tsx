@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/site-url";
 import { useState } from "react";
+import CounterOrderCard from "@/components/CounterOrderCard";
 import InstallAppCard from "@/components/InstallAppCard";
 import AppLayout from "@/components/AppLayout";
 import { useAuth } from "@/hooks/useAuth";
@@ -72,6 +73,7 @@ export default function Account() {
           <p className="break-all text-sm text-muted-foreground">{profile.email}</p>
         </div>
       </div>
+      {profile.user_type === "produtor" && <CounterOrderCard producerId={profile.id} />}
       <Card className="divide-y overflow-hidden">
         <div className="px-4 py-3">
           <Label className="text-xs text-muted-foreground">{t.account.name}</Label>

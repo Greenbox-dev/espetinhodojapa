@@ -289,7 +289,7 @@ export type Database = {
           arrived_at: string | null
           buyer_type: string
           producer_id: string
-          client_id: string
+          client_id: string | null
           created_at: string
           customer_name: string
           customer_note: string | null
@@ -318,7 +318,7 @@ export type Database = {
           arrived_at?: string | null
           buyer_type?: string
           producer_id: string
-          client_id: string
+          client_id?: string | null
           created_at?: string
           customer_name?: string
           customer_note?: string | null
@@ -346,7 +346,7 @@ export type Database = {
           arrived_at?: string | null
           buyer_type?: string
           producer_id?: string
-          client_id?: string
+          client_id?: string | null
           created_at?: string
           customer_name?: string
           customer_note?: string | null
@@ -911,6 +911,10 @@ export type Database = {
       order_belongs_to_producer: {
         Args: { _items: Json; _uid: string }
         Returns: boolean
+      }
+      place_counter_order: {
+        Args: { _customer_name: string; _items: Json; _method: string; _request_id: string; _note?: string }
+        Returns: { id: string; order_number: number }[]
       }
       place_pickup_order: {
         Args: { _items: Json; _method: string; _note?: string }

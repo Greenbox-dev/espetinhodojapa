@@ -24,7 +24,8 @@ import autoTable from "jspdf-autotable";
 type Period = "day" | "week" | "month" | "year" | "custom";
 type OrderRow = {
   id: string;
-  client_id: string;
+  client_id: string | null;
+  customer_name?: string;
   items: any;
   total: number;
   status: string;
@@ -78,7 +79,7 @@ export default function Finance() {
       );
       setOrders(mine);
 
-      const clientIds = Array.from(new Set(mine.map((o) => o.client_id).filter(Boolean)));
+      const clientIds = Array.from(new Set(mine.map((o) => o.client_id).filter((id): id is string => id !== null)));
       if (clientIds.length) {
         const { data: profs } = await supabase.from("profiles").select("id,name,email").in("id", clientIds);
         const map: Record<string, { name: string; email: string }> = {};
@@ -228,7 +229,7 @@ export default function Finance() {
 
   const totalClients = topClients.length;
   const repeatRate = totalClients > 0 ? (topClients.filter((c) => c.qty > 1).length / totalClients) * 100 : 0;
-  const avgPerClient = totalClients > 0 ? totals.revenue / totalClients : 0;
+  const avgPerClient = totalClients > 0 ? topClients.reduce((sum, client) => sum + client.revenue, 0) / totalClients : 0;
   const newClients = useMemo(() => {
     const prevIds = new Set(prevFiltered.map((o) => o.client_id));
     return topClients.filter((c) => !prevIds.has(c.id)).length;
@@ -245,7 +246,7 @@ export default function Finance() {
         return [
           o.id.slice(0, 8),
           new Date(o.created_at).toLocaleString("pt-BR"),
-          clients[o.client_id]?.name ?? "—",
+          (o.client_id ? clients[o.client_id]?.name : o.customer_name) ?? "—",
           String(m.units),
           m.revenue.toFixed(2),
         ];
